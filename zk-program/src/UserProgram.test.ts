@@ -9,9 +9,9 @@ describe('UserProgram', () => {
     // Compile the zkProgram
     console.log('Compiling UserProgram...');
     const startTime = Date.now();
-    
+
     await UserProgram.compile();
-    
+
     const compilationTime = Date.now() - startTime;
     console.log(`Compilation completed in ${compilationTime}ms`);
     compiled = true;
@@ -24,12 +24,12 @@ describe('UserProgram', () => {
   it('should initialize a user', async () => {
     const emptyState = UserData.empty();
     const userId = Field(42);
-    
+
     const proof = await UserProgram.initUser(emptyState, userId);
-    
-    expect(proof.publicOutput.id.toString()).toBe('42');
-    expect(proof.publicOutput.isActive.toBoolean()).toBe(true);
-    expect(proof.publicOutput.balance.toString()).toBe('0');
+
+    expect(proof.proof.publicOutput.id.toString()).toBe('42');
+    expect(proof.proof.publicOutput.isActive.toBoolean()).toBe(true);
+    expect(proof.proof.publicOutput.balance.toString()).toBe('0');
   });
 
   it('should update user balance', async () => {
@@ -41,12 +41,12 @@ describe('UserProgram', () => {
       Field(0),
       UInt64.from(0)
     );
-    
+
     const newBalance = UInt64.from(500);
     const proof = await UserProgram.updateBalance(initialState, newBalance);
-    
-    expect(proof.publicOutput.balance.toString()).toBe('500');
-    expect(proof.publicOutput.nonce.toString()).toBe('1');
+
+    expect(proof.proof.publicOutput.balance.toString()).toBe('500');
+    expect(proof.proof.publicOutput.nonce.toString()).toBe('1');
   });
 
   it('should deactivate user', async () => {
@@ -57,11 +57,10 @@ describe('UserProgram', () => {
       Field(0),
       UInt64.from(0)
     );
-    
+
     const proof = await UserProgram.deactivateUser(activeUser);
-    
-    expect(proof.publicOutput.isActive.toBoolean()).toBe(false);
-    expect(proof.publicOutput.nonce.toString()).toBe('1');
+
+    expect(proof.proof.publicOutput.isActive.toBoolean()).toBe(false);
+    expect(proof.proof.publicOutput.nonce.toString()).toBe('1');
   });
 });
-

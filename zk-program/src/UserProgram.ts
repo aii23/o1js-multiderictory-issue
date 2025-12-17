@@ -28,7 +28,9 @@ export const UserProgram = ZkProgram({
           UInt64.from(0)
         );
 
-        return newState;
+        return {
+          publicOutput: newState,
+        };
       },
     },
 
@@ -46,7 +48,9 @@ export const UserProgram = ZkProgram({
           .updateBalance(newBalance)
           .incrementNonce();
 
-        return updatedState;
+        return {
+          publicOutput: updatedState,
+        };
       },
     },
 
@@ -66,7 +70,9 @@ export const UserProgram = ZkProgram({
           nonce: currentState.nonce.add(1),
         });
 
-        return deactivatedState;
+        return {
+          publicOutput: deactivatedState,
+        };
       },
     },
   },
